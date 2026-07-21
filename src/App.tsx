@@ -10,8 +10,10 @@ function App() {
     staleTime: 1000 * 60 * 5,
     retry: 1,
     refetchOnWindowFocus: false,
-    refetchInterval: false
+    refetchInterval: false,
   });
+
+  
 
   if (isLoading) {
     return <div>Loading...</div>; // You can replace this with a proper loader
@@ -22,5 +24,5 @@ function App() {
   )
 }
 
-export default App
+export default App;
 

@@ -8,3 +8,17 @@ export const isLoggedIn = async () => {
         return false;
     }
 }
+
+export interface RegisterPayload {
+    name: string;
+    age: number;
+    email: string;
+    password: string;
+    company_name: string;
+    region: string;
+}
+
+export const register = async (payload: RegisterPayload) => {
+    const resp = await api.post("/user/register", payload);
+    return resp.data;
+}

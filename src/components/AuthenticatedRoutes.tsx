@@ -1,6 +1,7 @@
 import { Routes, Route, useNavigate } from "react-router-dom";
 import { useEffect } from "react";
 import { routes } from "../routes";
+import Register from "../view/forms/Register";
 
 
 export default function AuthenticatedRoutes({isAuth}: {isAuth: boolean}) {
@@ -10,7 +11,7 @@ export default function AuthenticatedRoutes({isAuth}: {isAuth: boolean}) {
         if(!isAuth && location.pathname !== routes.login && location.pathname !== routes.register) {
             navigate(routes.login);
         }
-    }, [isAuth])
+    }, [isAuth, navigate])
 
     return (
         <Routes>
@@ -25,7 +26,7 @@ export default function AuthenticatedRoutes({isAuth}: {isAuth: boolean}) {
             />
             <Route 
                 path={routes.register}
-                element={<h1>Register</h1>} 
+                element={<Register />} 
             />
             <Route 
                 path={routes.notFound}
